@@ -1,0 +1,39 @@
+import time
+start_time = time.time()
+#do some processing work to determine the timing
+end_time = time.time()
+elapsed_time = end_time - start_time
+print(f"Elapsed time: {elapsed_time:.4f} seconds")
+
+
+!pip install cirq
+import cirq
+ 
+# Pick a qubit.
+qubit = cirq.GridQubit(0, 0)
+ 
+# Create a circuit
+circuit = cirq.Circuit(
+    cirq.X(qubit)**0.5,  # Square root of NOT.
+    cirq.measure(qubit, key='m')  # Measurement.
+)
+print("Circuit:")
+print(circuit)
+ 
+# Simulate the circuit several times.
+simulator = cirq.Simulator()
+result = simulator.run(circuit, repetitions=20)
+print("Results:")
+print(result)
+ 
+ 
+#check measurement array has two dimensions and only one column
+m = result.measurements['m']
+if(m.ndim == 2 and m.shape[1] == 1):
+ 
+  decimal_result = 0
+ 
+  for i, bit in enumerate(m.flatten(),1):
+    decimal_result += int(bit) * (2**(len(m.flatten()) - i))
+ 
+  print("Decimal result:", decimal_result)
